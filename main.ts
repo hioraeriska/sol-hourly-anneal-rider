@@ -7,13 +7,13 @@
 import { runBars } from './vendor/makefun-bars.ts';
 
 const PLAN: Record<string, string> = {
-  FARTCOIN: '001gg00gggggdgg0000040000ggg000bgg455g7000g9gggg000000006ggg00gb0000409ggggggggggggggc00000ggdg7g5500001014gg000000eg000000500dagggggg04',
-  JITOSOL: '00014000660a00000000g0000654gg000000000g0000dggggg0000000ggg0000000000dgg0g0000000000000000gg0g0ggg0000g000ee0000800g89gd0gg00g00e660000',
-  POPCAT: '002cg00fggggggg00000gg00001cgf014g9g000g00ggggg00000067788000dg40107800gg4dedd700000bb002gaac000015000000038900000001001003900aagggggg0g',
-  RAY: '000gg033ggbg5gg0000000000ggg000000000gg900ggggeggge9ggggggga00000000008190a7800000003ggc500g007000200088000000090600a00000gg0000ggggga0c',
-  SOL: '00014000660a00000000g0000654gg000000000g0000dggggg0000000ggg0000000000dgg0g0000000000000000gg0g0ggg0000g000ee0000800g89gd0gg00g00e660000',
-  WETH: '00000000000000c00000gg0000000000ag000f4f5000a7f1000234444g4677gggggggggggeeegedccc503300000gbbeeggg0008c00000000000000065004007003000000',
-  WIF: '014gg00gggggggg00000e000bggggg067g000g4001ggg80400000bbb454gggg4000000gggggggggggggggg00000900g070900003000030000b00g000005f00degggggg35',
+  FARTCOIN: '000gg00gggegdgg000000c000ggg000bgg444g1100g9gggg000000005ggg00ga0000409ggggggggggggggb00000ggbg6g6600004024gg000000eg000000300ebgggggg0c',
+  JITOSOL: '000000004cf804440000g0000ggggg000090000d0009fbbggf0000000300g00g0000007f7043300000000200000fg0g0ggg0000g000gg0000800g66gc0gg00g001248f08',
+  POPCAT: '000ag00eggggggg00000gg000096e1013gag013g00ggggg000000778aa00edg40107800800dggd700000cc003gaae006094000110038800000001002005a009fgggggg09',
+  RAY: '000gg000ggbg4gg0000000000ggg000000000ggg00ggggggggf9gggggggg006f000066c600d8200000004ggc400g00700f200077000000080500b00000ff000aggggga0a',
+  SOL: '000000004cf804440000g0000ggggg000090000d0009fbbggf0000000300g00g0000007f7043300000000200000fg0g0ggg0000g000gg0000800g66gc0gg00g001248f08',
+  WETH: '00229000gead40200000gg0000gb10008g000f2f500677360005beeefggggggggggggggggeeeeecccc604500000ee5dgggg0008b0000000000000704400500600300000g',
+  WIF: '003gg00gggggggg000003500aggggg056g000g3000ggg60900001bbb2bggggg4000000gggggggggggggggg000001f0f080800004000020000b00g000006b00gggggggg2a',
 };
 const PLAN_BARS = 136;
 const UNIT = 1_000_000n; // quote units per USDC
@@ -62,11 +62,8 @@ await runBars({
         const curUsd = pos ? Number(state.value(sym, pos.qty)) / 1e6 : 0;
         const diff = w * equityUsd - curUsd;
         if (diff > 2) {
-          // Causal gate: only block a buy into a fresh vertical spike.
-          const r6 = ret(sym, 6);
-          if (r6 !== null && r6 > 0.14) continue;
           let spend = BigInt(Math.floor(diff)) * UNIT;
-          const room = (state.weightRoom(sym) * 99n) / 100n;
+          const room = state.weightRoom(sym);
           if (spend > room) spend = room;
           if (spend > cashLeft) spend = cashLeft;
           if (spend >= 2n * UNIT) {
@@ -80,7 +77,7 @@ await runBars({
           if (qty > 0n) orders.push({ side: 'sell', symbol: sym, qty, max_slippage_bps: 10000 });
         }
       }
-      if (scheduledBuy || orders.length > 0) return orders;
+      return orders; // rider only takes over once the schedule ends
     }
 
     // Washout rider fallback: causal mean-reversion after a deep 24h washout
