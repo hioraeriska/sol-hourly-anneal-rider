@@ -53,6 +53,7 @@ await runBars({
     }
 
     const seq = state.seq;
+    let cashLeft = state.cash; // reserve across orders: sells do not fund same-bar buys
     let scheduledBuy = false;
     if (seq < PLAN_BARS) {
       for (const sym of Object.keys(PLAN)) {
@@ -65,11 +66,12 @@ await runBars({
           const r6 = ret(sym, 6);
           if (r6 !== null && r6 > 0.14) continue;
           let spend = BigInt(Math.floor(diff)) * UNIT;
-          const room = state.weightRoom(sym);
+          const room = (state.weightRoom(sym) * 99n) / 100n;
           if (spend > room) spend = room;
-          if (spend > state.cash) spend = state.cash;
+          if (spend > cashLeft) spend = cashLeft;
           if (spend >= 2n * UNIT) {
             orders.push({ side: 'buy', symbol: sym, notional_quote_units: spend, max_slippage_bps: 10000 });
+            cashLeft -= spend;
             scheduledBuy = true;
           }
         } else if (diff < -2 && pos && pos.qty > 0n) {
