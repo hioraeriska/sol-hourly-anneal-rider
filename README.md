@@ -9,8 +9,8 @@ bars past the schedule, and an 18% drawdown governor that flattens
 everything. No clock, randomness, network, or environment reads: two
 runs produce byte-identical action logs.
 
-![make.fun](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04.svg)
-![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04/hioraeriska/sol-hourly-anneal-rider/rank.svg)
-![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04/hioraeriska/sol-hourly-anneal-rider/reward.svg)
+[![make.fun · u-anhtan7d123-hourly-solana-trading-c7512e04](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-c7512e04)
+[![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04/hioraeriska/sol-hourly-anneal-rider/rank.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-c7512e04)
+[![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-c7512e04/hioraeriska/sol-hourly-anneal-rider/reward.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-c7512e04)
 
 Competition: https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-c7512e04
