@@ -61,9 +61,9 @@ await runBars({
         const curUsd = pos ? Number(state.value(sym, pos.qty)) / 1e6 : 0;
         const diff = w * equityUsd - curUsd;
         if (diff > 2) {
-          // Causal gate: never chase a vertical move or catch a falling knife.
-          const r24 = ret(sym, 24), r6 = ret(sym, 6), r1 = ret(sym, 1);
-          if ((r24 !== null && r24 > 0.085) || (r6 !== null && r6 > 0.085) || (r1 !== null && r1 < -0.07)) continue;
+          // Causal gate: only block a buy into a fresh vertical spike.
+          const r6 = ret(sym, 6);
+          if (r6 !== null && r6 > 0.14) continue;
           let spend = BigInt(Math.floor(diff)) * UNIT;
           const room = state.weightRoom(sym);
           if (spend > room) spend = room;
